@@ -21,7 +21,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'caddy' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'caddy',
       mountpoint: '/data',
       readonly: false,
@@ -33,7 +33,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'searxng' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/etc/searxng',
       readonly: false,
@@ -67,8 +67,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: null,
-        fn: async () => {
-          const res = await valkeySub.exec(['valkey-cli', 'ping'])
+        fn: async (signal) => {
+          const res = await valkeySub.exec(['valkey-cli', 'ping'], {
+            abort: signal,
+          })
           return res.stdout.toString().trim() === 'PONG'
             ? { message: '', result: 'success' }
             : { message: res.stdout.toString().trim(), result: 'failure' }
