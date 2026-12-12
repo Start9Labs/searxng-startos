@@ -116,7 +116,7 @@ export const setConfig = sdk.Action.withInput(
         base_url: input.base_url,
       },
       // The tor SOCKS proxy address (outgoing.proxies) is written reactively by
-      // watchTorProxy from tor's container IP — here we only record the intent.
+      // watchTorProxy from tor's bridge address — here we only record the intent.
       outgoing: {
         using_tor_proxy: input.proxy_tor ? true : undefined,
       },
