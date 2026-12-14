@@ -26,7 +26,7 @@ export const manifest = setupManifest({
     },
     searxng: {
       source: {
-        dockerTag: 'searxng/searxng:2026.11.14-a7128d5d1',
+        dockerTag: 'searxng/searxng:2026.12.1-6438ff578',
       },
       arch: ['x86_64', 'aarch64'],
     },
